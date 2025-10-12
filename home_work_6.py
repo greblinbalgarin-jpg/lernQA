@@ -1,5 +1,3 @@
-from zipimport import path_sep
-
 import requests
 
 respose = requests.get("https://playground.learnqa.ru/api/long_redirect")
