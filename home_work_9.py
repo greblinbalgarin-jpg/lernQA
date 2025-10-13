@@ -37,7 +37,7 @@ password 123456
 12345678 12345 qwerty
 abc123
 football  1234567
-monkey monkey   111111 
+monkey 111111 
 letmein 1234 1234567890 letmein 
 dragon baseball  sunshine iloveyou
 trustno1   princess  
@@ -62,7 +62,7 @@ Football 000000   123qwe
 '''
 password_list = {
                  """password""",	"""123456""",	"""123456789""",	"""12345678""",	"""12345""",
-                 """qwerty""",	"""abc123""",	"""football""",	"""1234567""",	"""monkey""",	"""monkey""",
+                 """qwerty""",	"""abc123""",	"""football""",	"""1234567""",	"""monkey""",
                  """111111""",	"""letmein""",	"""1234""",	"""1234567890""", """letmein""",	"""dragon""",
                  """baseball""",	"""sunshine""",	"""iloveyou""",	"""trustno1""",	"""princess""",	"""adobe123""",
                  """123123""",	"""welcome""",	"""login""",	"""admin""",	"""qwerty123""",	"""solo""",
@@ -76,13 +76,14 @@ password_list = {
                  """batman""",  """zaq1zaq1""",	"""Football""",	"""000000""",	"""123qwe""",
                 }
 
-print(password_list)
-#
+
+#print(password_list)
 
 for password_list in password_list:
     payload = {"login":"super_admin", "password":password_list}
     respose = requests.post("https://playground.learnqa.ru/ajax/api/get_secret_password_homework", data=payload)
     respose1 = requests.get("https://playground.learnqa.ru/ajax/api/check_auth_cookie", cookies=respose.cookies)
+
     if respose1.text == "You are authorized":
         print(respose1.text)
         print(payload)
